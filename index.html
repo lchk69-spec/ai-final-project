@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>니즈에 맞게! 빠르게! AI 검색</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <p class="eyebrow">클릭 딸깍의 시대</p>
+      <h1>니즈에 맞게!<br>빠르게! AI 검색</h1>
+      <p class="subtitle">
+        마케팅 카피와 영상 생성 프롬프트를 한 번에 만드는 AI
+      </p>
+
+      <div class="hero-badges">
+        <button type="button" class="hero-link" id="goMarketing">📣 Marketing Copy</button>
+        <button type="button" class="hero-link" id="goVideo">🎬 Video Prompt</button>
+        <button type="button" class="hero-link" id="goPortfolio">💾 Portfolio Save</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel input-panel" id="inputSection">
+        <div class="section-title">
+          <span>01</span>
+          <h2>프로젝트 입력</h2>
+        </div>
+
+        <form id="projectForm">
+          <label>
+            상품 / 서비스명
+            <input type="text" id="productName" placeholder="예: 친환경 텀블러" required />
+          </label>
+
+          <label>
+            타겟
+            <input type="text" id="target" placeholder="예: 20대 대학생, 직장인" required />
+          </label>
+
+          <label>
+            플랫폼
+            <select id="platform">
+              <option value="Instagram">Instagram</option>
+              <option value="YouTube Shorts">YouTube Shorts</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Blog">Blog</option>
+              <option value="Kakao Channel">Kakao Channel</option>
+            </select>
+          </label>
+
+          <label>
+            광고 목적
+            <select id="goal">
+              <option value="브랜드 인지도 향상">브랜드 인지도 향상</option>
+              <option value="제품 구매 유도">제품 구매 유도</option>
+              <option value="이벤트 참여 유도">이벤트 참여 유도</option>
+              <option value="서비스 가입 유도">서비스 가입 유도</option>
+            </select>
+          </label>
+
+          <label>
+            톤앤매너
+            <select id="tone">
+              <option value="감성적">감성적</option>
+              <option value="트렌디한">트렌디한</option>
+              <option value="전문적인">전문적인</option>
+              <option value="재치있는">재치있는</option>
+              <option value="프리미엄한">프리미엄한</option>
+            </select>
+          </label>
+
+          <label>
+            영상 스타일
+            <select id="videoStyle">
+              <option value="시네마틱 광고">시네마틱 광고</option>
+              <option value="숏폼 릴스">숏폼 릴스</option>
+              <option value="감성 브이로그">감성 브이로그</option>
+              <option value="제품 중심 광고">제품 중심 광고</option>
+              <option value="모션그래픽">모션그래픽</option>
+            </select>
+          </label>
+
+          <label>
+            핵심 메시지
+            <textarea id="message" rows="4" placeholder="예: 일회용 컵 대신 나만의 텀블러로 지구를 지키는 작은 습관"></textarea>
+          </label>
+
+          <button type="submit" class="primary-btn">AI 콘텐츠 생성하기</button>
+        </form>
+      </section>
+
+      <section class="panel result-panel" id="resultSection">
+        <div class="section-title">
+          <span>02</span>
+          <h2>생성 결과</h2>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">✨</div>
+          <p>왼쪽 입력값을 작성하고 생성 버튼을 누르면 결과가 표시됩니다.</p>
+        </div>
+
+        <div id="resultArea" class="result-area hidden">
+          <article class="result-card" id="marketingCard">
+            <h3>📣 마케팅 카피</h3>
+            <pre id="marketingResult"></pre>
+          </article>
+
+          <article class="result-card" id="videoCard">
+            <h3>🎬 영상 프롬프트</h3>
+            <pre id="videoResult"></pre>
+          </article>
+
+          <div class="button-row">
+            <button id="copyBtn" class="secondary-btn" type="button">결과 복사</button>
+            <button id="saveBtn" class="secondary-btn" type="button">프로젝트 저장</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel saved-section" id="savedSection">
+      <div class="section-title">
+        <span>03</span>
+        <h2>저장된 프로젝트</h2>
+      </div>
+      <div id="savedList" class="saved-list"></div>
+    </section>
+
+    <footer>
+      <p>클릭 딸깍의 시대 · AI 검색형 광고 콘텐츠 제작 웹페이지</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
